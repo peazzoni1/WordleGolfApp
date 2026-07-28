@@ -108,7 +108,9 @@ export function GroupLeaderboard({
       </div>
 
       <p className="text-sm text-muted mb-6">
-        {waitingOn > 0
+        {memberCount === 0
+          ? "No one's joined yet — share the link"
+          : waitingOn > 0
           ? `Waiting on ${waitingOn} player${waitingOn === 1 ? "" : "s"}`
           : "Everyone's submitted!"}
       </p>
