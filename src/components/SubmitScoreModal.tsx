@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import { getOrCreateIdentityToken } from "@/lib/identity";
 import { parseWordleShare, type ParsedWordle } from "@/lib/parseWordle";
@@ -137,18 +138,27 @@ export function SubmitScoreModal({
         {results ? (
           <div className="space-y-4">
             <ul className="space-y-2">
-              {results.map((r) => (
-                <li
-                  key={r.groupCode}
-                  className={`text-sm rounded-lg px-3 py-2 border ${
-                    r.success
-                      ? "border-accent-muted bg-accent-muted/30 text-accent"
-                      : "border-red-900 bg-red-950/40 text-red-400"
-                  }`}
-                >
-                  {r.success ? "✓" : "✕"} {r.groupCode} {r.error ? `— ${r.error}` : ""}
-                </li>
-              ))}
+              {results.map((r) =>
+                r.success ? (
+                  <li key={r.groupCode}>
+                    <Link
+                      href={`/groups/${r.groupCode}`}
+                      onClick={handleClose}
+                      className="flex items-center justify-between text-sm rounded-lg px-3 py-2 border border-accent-muted bg-accent-muted/30 text-accent hover:bg-accent-muted/50 transition-colors"
+                    >
+                      <span>✓ {r.groupCode}</span>
+                      <span className="text-xs">View leaderboard →</span>
+                    </Link>
+                  </li>
+                ) : (
+                  <li
+                    key={r.groupCode}
+                    className="text-sm rounded-lg px-3 py-2 border border-red-900 bg-red-950/40 text-red-400"
+                  >
+                    ✕ {r.groupCode} {r.error ? `— ${r.error}` : ""}
+                  </li>
+                )
+              )}
             </ul>
             <button
               onClick={handleClose}
