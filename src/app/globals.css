@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0f1117;
+  --foreground: #e6e8ee;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Wordle emoji grid rendering */
+.wordle-grid {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  line-height: 1.3;
+  white-space: pre-wrap;
+  letter-spacing: 0.05em;
+}
